@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">SEALED SNAPSHOT · NO NETWORK · MODEL, NOT A PROMISE</p>
+    <h1>Token Launch<br><span>Radar</span></h1>
+    <p class="lede">Protocols whose DefiLlama record carries no token, ranked by what a launch could be worth — calibrated against tokens that already trade in the same snapshot.</p>
+    <div class="hero-actions">
+      <a href="#board">Explore the board</a>
+      <a class="ghost" href="#method">How the model works</a>
+    </div>
+  </div>
+  <div class="radar" aria-hidden="true">
+    <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+    <div class="sweep"></div>
+    <i class="blip b1"></i><i class="blip b2"></i><i class="blip b3"></i><i class="blip b4"></i>
+    <div class="radar-core"><span id="radar-count">—</span><br><small>ranked</small></div>
+  </div>
+  <dl class="stats" id="stats"></dl>
+</header>
+
+<main>
+  <section class="method" id="method">
+    <div>
+      <p class="eyebrow">THE VALUE MODEL</p>
+      <h2>Category-calibrated, not name-picked.</h2>
+      <p>For every category, the model takes the median market-cap / TVL ratio of live-token protocols in this snapshot, shrinks thin samples toward the global median, then adjusts for 7-day momentum, time tracked with no recorded token, and chain breadth.</p>
+      <code>implied = TVL × category multiple × momentum × age × chains</code>
+    </div>
+    <div class="calibration">
+      <h3>Live-token calibration</h3>
+      <div id="calibrations"></div>
+      <p class="fine">Bands use each category's interquartile range. “Records no token” describes the snapshot record; it is not proof that no token exists.</p>
+    </div>
+  </section>
+
+  <section class="board" id="board">
+    <div class="board-head">
+      <div>
+        <p class="eyebrow">THE BOARD</p>
+        <h2>Pre-token protocols, ranked</h2>
+        <p id="board-note"></p>
+      </div>
+      <div class="legend">
+        <span><i class="dot watch"></i>Watchlist</span>
+        <span><i class="dot early"></i>Early radar</span>
+        <span><i class="dot live"></i>Live tokens kept separate</span>
+      </div>
+    </div>
+
+    <form class="controls" id="controls">
+      <label>Search<input id="search" type="search" placeholder="Protocol, category or chain"></label>
+      <label>Signal<select id="signal"><option value="">All signals</option><option>Watchlist</option><option>Above floor</option><option>Early</option></select></label>
+      <label>Category<select id="category"><option value="">All categories</option></select></label>
+      <label>Chain<select id="chain"><option value="">All chains</option></select></label>
+      <label>Sort<select id="sort">
+        <option value="rank">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="growth">7-day growth</option>
+        <option value="confidence">Confidence</option>
+        <option value="age">Longest tracked</option>
+      </select></label>
+      <button type="button" id="reset">Reset</button>
+    </form>
+
+    <div class="layout">
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>#</th><th>Protocol</th><th>Implied value</th><th>Band</th><th>TVL</th><th>7d</th><th>Age</th><th>Confidence</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <button class="more" id="more" type="button">Show more</button>
+      </div>
+      <aside class="detail" id="detail" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="live">
+    <div>
+      <p class="eyebrow">ALREADY TRADING</p>
+      <h2>Live tokens are benchmarks, not board rows.</h2>
+      <p>These protocols already record a token, so the market — not the model — sets their value. They calibrate the multiples above and stay out of the pre-token ranking.</p>
+    </div>
+    <div class="live-grid" id="live"></div>
+  </section>
+
+  <footer>
+    <p id="source"></p>
+    <p>Implied value is this entry's model claim. Farming carries smart-contract, market, lock-up and eligibility risk; a token may never launch.</p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
